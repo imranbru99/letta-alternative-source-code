@@ -154,7 +154,7 @@ func (m Model) Chat(ctx context.Context, msgs []Message, tools []Tool) (Message,
 		return Message{}, 0, err
 	}
 	if rs.StatusCode != 200 {
-		return Message{}, 0, fmt.Errorf("model returned %d: %s", rs.StatusCode, cut(string(raw), 300))
+		return Message{}, 0, refused(rs.StatusCode, raw)
 	}
 	var out struct {
 		Choices []struct{ Message Message }

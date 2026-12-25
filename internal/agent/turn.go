@@ -68,7 +68,7 @@ func (m Model) Turn(ctx context.Context, msgs []Message, tools []Tool, emit func
 	defer rs.Body.Close()
 	if rs.StatusCode != 200 {
 		raw, _ := io.ReadAll(io.LimitReader(rs.Body, 4096))
-		return out, 0, fmt.Errorf("model returned %d: %s", rs.StatusCode, cut(string(raw), 300))
+		return out, 0, refused(rs.StatusCode, raw)
 	}
 	type piece struct {
 		Content   string

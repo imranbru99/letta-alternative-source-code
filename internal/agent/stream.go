@@ -43,7 +43,7 @@ func (m Model) Stream(ctx context.Context, msgs []Message, emit func(string)) (s
 	defer rs.Body.Close()
 	if rs.StatusCode != 200 {
 		raw, _ := io.ReadAll(io.LimitReader(rs.Body, 4096))
-		return "", fmt.Errorf("model returned %d: %s", rs.StatusCode, cut(string(raw), 300))
+		return "", refused(rs.StatusCode, raw)
 	}
 	var out strings.Builder
 	add := func(s string) {
