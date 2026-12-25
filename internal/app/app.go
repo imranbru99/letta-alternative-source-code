@@ -33,9 +33,11 @@ CREATE TABLE IF NOT EXISTS archive(id INTEGER PRIMARY KEY AUTOINCREMENT, workspa
 CREATE INDEX IF NOT EXISTS ix_archive ON archive(agent_id,id);
 CREATE INDEX IF NOT EXISTS ix_archive_ws ON archive(workspace_id,vector_by);
 CREATE VIRTUAL TABLE IF NOT EXISTS archive_words USING fts5(text, tags, tokenize='porter unicode61');
+INSERT INTO archive_words(archive_words,rank) VALUES('secure-delete',1);
 CREATE TRIGGER IF NOT EXISTS archive_in AFTER INSERT ON archive BEGIN INSERT INTO archive_words(rowid,text,tags) VALUES(new.id,new.text,new.tags); END;
 CREATE TRIGGER IF NOT EXISTS archive_out AFTER DELETE ON archive BEGIN DELETE FROM archive_words WHERE rowid=old.id; END;
 CREATE VIRTUAL TABLE IF NOT EXISTS turn_words USING fts5(text, tokenize='porter unicode61');
+INSERT INTO turn_words(turn_words,rank) VALUES('secure-delete',1);
 CREATE TRIGGER IF NOT EXISTS turns_in AFTER INSERT ON turns WHEN new.role IN('person','agent') AND new.text<>'' BEGIN INSERT INTO turn_words(rowid,text) VALUES(new.id,new.text); END;
 CREATE TRIGGER IF NOT EXISTS turns_out AFTER DELETE ON turns BEGIN DELETE FROM turn_words WHERE rowid=old.id; END;
 CREATE TABLE IF NOT EXISTS grants(agent_id INTEGER NOT NULL REFERENCES agents(id) ON DELETE CASCADE, tool_id INTEGER NOT NULL REFERENCES tools(id) ON DELETE CASCADE, PRIMARY KEY(agent_id,tool_id));
