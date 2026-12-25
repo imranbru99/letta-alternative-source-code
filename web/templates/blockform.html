@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}{{with .Why}}<div class="flash bad" role="alert">{{.}}</div>{{end}}<form method="post" action="/app/blocks/create" class="form wide">{{template "blockfields" .Block}}<label>Text<textarea name="text" rows="9" class="mono">{{.Block.text}}</textarea></label><label>Attach to<select name="agent"><option value="0">No agent yet</option>{{range .Agents}}<option value="{{.id}}"{{if eq (.I "id") $.Agent}} selected{{end}}>{{.name}}</option>{{end}}</select></label><button class="btn">Create block</button></form>
+{{template "append" .}}{{end}}

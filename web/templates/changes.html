@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><form><select name="agent" data-submit aria-label="Changed by"><option value="0">Changes by everyone</option>{{range .Agents}}<option value="{{.id}}"{{if eq (.I "id") $.Agent}} selected{{end}}>Changes by {{.name}}</option>{{end}}</select></form></div><section class="log">{{range .Changes}}{{template "change" .}}{{else}}<p class="empty">No changes.</p>{{end}}</section>
+{{template "append" .}}{{end}}

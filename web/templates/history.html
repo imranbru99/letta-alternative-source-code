@@ -1,0 +1,4 @@
+{{define "page"}}{{template "apptop" .}}{{template "tabs" .}}
+<form class="row probe"><input type="search" name="q" value="{{.Q}}" placeholder="Search all messages" aria-label="Search messages"><button class="btn">Search</button>{{if .Q}}<a href="/app/agents/{{.A.id}}/history">Show all</a>{{end}}</form>
+<section class="lines solo">{{if .Before}}<a class="earlier" href="?before={{.Before}}">Earlier messages</a>{{end}}{{$u := .Upto}}{{range .Rows}}{{if and $u (le (.I "id") $u)}}<div class="folded">{{template "line" .}}</div>{{else}}{{template "line" .}}{{end}}{{else}}<p class="empty">{{if .Q}}No message contains these words.{{else}}No messages yet.{{end}}</p>{{end}}</section>{{if .Digest}}{{if .Upto}}<p class="note">Paler messages are represented by a <a href="/app/agents/{{.A.id}}/context">summary</a> in the context.</p>{{end}}{{end}}
+{{template "append" .}}{{end}}

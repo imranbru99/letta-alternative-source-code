@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<form method="post" action="/app/agents/import" enctype="multipart/form-data" class="form wide"><p class="lead small">Choose the file of an exported agent. Its blocks, archive and messages become a new agent.</p><label>Agent file<input type="file" name="file" accept=".json,application/json" required></label><button class="btn">Import</button><p class="note">The file is checked completely before anything is stored. Tools are never connected by a file: you decide what the new agent may call.</p></form>
+{{template "append" .}}{{end}}

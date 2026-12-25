@@ -1,0 +1,3 @@
+{{define "page"}}{{template "apptop" .}}<div class="tools"><form class="row"><input type="search" name="q" value="{{.Q}}" placeholder="Search blocks" aria-label="Search blocks"><button class="btn ghost">Search</button></form>{{if .C.Can "editor"}}<a class="btn" href="/app/blocks/create">New block</a>{{end}}</div>
+<div class="wall">{{range .Blocks}}<div>{{template "blockcard" .}}{{with .description}}<small>{{.}}</small>{{end}}<small>{{if eq (.I "agents") 0}}Not used by an agent{{else if eq (.I "agents") 1}}One agent{{else}}{{.agents}} agents{{end}}</small></div>{{else}}<p class="empty">{{if .Q}}No block matches.{{else}}A block is a short text that agents always have in view. Create the first one.{{end}}</p>{{end}}</div>
+{{template "append" .}}{{end}}
