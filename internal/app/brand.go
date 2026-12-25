@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/agents", Label: "Agents", Icon: "brain", Min: "viewer"}, {Href: "/app/blocks", Label: "Blocks", Icon: "layers", Min: "viewer"}, {Href: "/app/changes", Label: "Memory log", Icon: "list", Min: "viewer"}, {Href: "/app/tools", Label: "Tools", Icon: "plug", Min: "viewer"}, {Href: "/app/requests", Label: "Requests", Icon: "check", Min: "viewer"}, {Href: "/app/templates", Label: "Templates", Icon: "file", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"messages": "messages"},
+	Metrics: map[string]string{"messages": "messages"},
+	Post: platform.Post{Title: "Give each memory one owner", Summary: "Agents forget less when somebody feels responsible.",
+		Body: "A shared memory has the same trouble as a shared kitchen. Everybody uses it and nobody cleans it.\n\nSplit it into small blocks with a clear purpose, for example one about the customer, one about house rules and one about the open case. Write down who may change each of them. A block that anybody may change should be short enough to read in one breath.\n\nHoldfast shows who changed what and can bring back any earlier text. That makes it easy to be generous with reading and careful with writing."},
 	About:     []string{"A holdfast is the part of a kelp plant that grips the rock while everything else moves with the sea. We think an agent needs the same: a small, firm place for what must not get lost.", "Most agents hide their memory. We wanted to open it, read it, correct it and see who changed what."},
 	DocsIntro: "Create agents, read and change their memory, talk to them, or fetch the finished context for your own program.",
 }
